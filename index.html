@@ -294,7 +294,7 @@ const anims=[];
 const A=(el,kf,o)=>{const a=el.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.4,0,.2,1)'},o));anims.push(a);return a};
 function intro(){
  const pg=els[0],$=q=>pg.querySelector(q);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||!pg.animate)return;
+ if(!pg.animate)return;
  pg.classList.add('playing');pg.querySelector('.langs').inert=true;skipB.textContent=UI.skip[li];let seen=null;try{seen=localStorage.getItem('carthage-intro-seen')}catch(_){}skipB.hidden=!seen;
  const rtlw=L[li]==='ar';
  const write=(svg,delay,dur)=>{A(svg.querySelector('.ink'),[{filter:'blur(1.4px)',opacity:.75},{filter:'blur(0)',opacity:1}],{delay,duration:dur*1.1,easing:'ease-out'});
@@ -342,7 +342,10 @@ function end(){
  const keep=els[0].scrollTop;fill();show();els[0].querySelectorAll('.rise').forEach(e=>e.classList.remove('rise'));els[0].scrollTop=keep;
 }
 skipB.addEventListener('click',end);
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(intro));
+let started=false;
+const start=()=>{if(started)return;started=true;requestAnimationFrame(()=>{try{intro()}catch(e){end()}})};
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(start,start);
+setTimeout(start,1500);
 }
 </script>
 </body>
