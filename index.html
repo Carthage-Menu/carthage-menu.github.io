@@ -3,97 +3,128 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carte du Carthage</title>
-<meta name="claude:search" content="Carte de restaurant en ligne, consultable sur téléphone via un QR code. On y choisit sa langue (français, anglais, italien, espagnol, allemand, arabe) et on parcourt les couscous, assiettes, salades, boissons du salon de thé, pâtisseries et beignets avec leurs prix. Style faïence bleu et blanc, avec une frise de carreaux et une typographie à empattements.">
+<title>Carthage · Salon de thé</title>
+<meta name="claude:search" content="Carte de restaurant à feuilleter comme un livre sur téléphone : une page d'accueil animée où le nom s'écrit à l'encre et une main verse le thé à la menthe dans un verre, puis une page par rubrique (salades et snacks, assiettes, couscous, salon de thé, beignets). On tourne les pages avec des flèches ou en glissant le doigt, avec une animation de page qui se tourne. Style faïence bleu et blanc, en six langues dont l'arabe, qui se feuillette de droite à gauche.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1633);
---paper:light-dark(#f7f8fc,#111d42);
---ink:light-dark(#16224d,#eef1fb);
---soft:light-dark(#4a5580,#b7c0e0);
---blue:light-dark(#1b2a6b,#9fb3ff);
---accent:light-dark(#2f5fd0,#7fa2ff);
---line:light-dark(#b9c4ea,#2f3d72);
---tile:#1b2a6b}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--ink:#16224d;--soft:#4a5580;--blue:#1b2a6b;--accent:#2f5fd0;--line:#b9c4ea;--paper:#f4f6fc;--sky:#e3ebfa}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:64px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-.frieze{height:34px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23ffffff'/%3E%3Cg fill='%231b2a6b'%3E%3Cpath d='M17 3l4 7 7 4-7 3-4 7-4-7-7-3 7-4z'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='34' cy='0' r='4'/%3E%3Ccircle cx='0' cy='34' r='4'/%3E%3Ccircle cx='34' cy='34' r='4'/%3E%3C/g%3E%3Ccircle cx='17' cy='17' r='2.4' fill='%23ffffff'/%3E%3Cpath d='M0 17h3M31 17h3M17 31v3' stroke='%231b2a6b' stroke-width='2'/%3E%3C/svg%3E");border-block:3px solid var(--tile)}
-header{background:var(--paper);text-align:center;padding:36px 20px 30px}
-.kicker{font-size:13px;letter-spacing:.04em;color:var(--soft);margin:0}
-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(52px,16vw,84px);line-height:1.05;margin:6px 0 4px;color:var(--blue)}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow:hidden;background:#1b2a6b radial-gradient(circle at 50% 30%,#2c3f8f,#121d4d 75%)}
+.book{position:fixed;inset:0;perspective:2200px;touch-action:pan-y}
+.page{position:absolute;inset:10px;margin:auto;max-width:520px;background:#fff;border-radius:3px 12px 12px 3px;box-shadow:0 1px 0 #dfe5f5,0 2px 0 #fff,0 3px 0 #dfe5f5,0 14px 40px rgba(0,0,0,.45);overflow-y:auto;overscroll-behavior:contain;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;transition:transform .9s cubic-bezier(.45,.05,.25,1),box-shadow .9s}
+.page::before{content:"";position:sticky;display:block;top:0;height:0;z-index:3}
+.page.gone{transform:rotateY(-178deg);box-shadow:0 30px 60px rgba(0,0,0,.2)}
+.page.turning{box-shadow:inset -70px 0 90px -30px rgba(10,20,60,.4),0 30px 60px rgba(0,0,0,.3)}
+.page.spine{background:linear-gradient(to right,#e9edf8 0,#fff 14px)}
+@media (prefers-reduced-motion:reduce){.page{transition:none}}
+.frieze{height:26px;background-color:#fff;background-size:26px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' fill='%23ffffff'/%3E%3Cg fill='%231b2a6b'%3E%3Cpath d='M17 3l4 7 7 4-7 3-4 7-4-7-7-3 7-4z'/%3E%3Ccircle cx='0' cy='0' r='4'/%3E%3Ccircle cx='34' cy='0' r='4'/%3E%3Ccircle cx='0' cy='34' r='4'/%3E%3Ccircle cx='34' cy='34' r='4'/%3E%3C/g%3E%3Ccircle cx='17' cy='17' r='2.4' fill='%23ffffff'/%3E%3Cpath d='M0 17h3M31 17h3M17 31v3' stroke='%231b2a6b' stroke-width='2'/%3E%3C/svg%3E");border-block:2px solid var(--blue)}
+.in{padding:22px 22px 90px}
 .orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--blue);margin:8px 0}
-.orn::before,.orn::after{content:"";width:64px;height:1.5px;background:currentColor}
+.orn::before,.orn::after{content:"";width:56px;height:1.5px;background:currentColor}
 .orn span{width:9px;height:9px;border:1.5px solid currentColor;transform:rotate(45deg)}
-.tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;margin:6px 0 0;color:var(--soft)}
-nav{position:sticky;top:0;z-index:5;background:var(--blue);display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
-:root nav{background:#1b2a6b}
-nav a:hover,nav a:focus-visible,nav a.on{background:#fff;color:#1b2a6b;outline:none}
-main{max-width:720px;margin:0 auto;padding:8px 18px 40px}
-section{padding:34px 0 10px}
-h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(34px,9vw,44px);line-height:1.05;text-align:center;margin:0;color:var(--blue)}
-h2 .ar{font-family:"Noto Naskh Arabic",serif;font-style:normal;font-size:.7em;color:var(--accent);margin-inline-start:12px}
-.note{text-align:center;color:var(--soft);font-size:15px;margin:10px auto 0;max-width:34em}
-ul{list-style:none;margin:22px 0 0;padding:0}
-li{padding:12px 0;border-bottom:1px solid var(--line)}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(54px,17vw,80px);line-height:1;margin:4px 0 0;color:var(--blue)}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(32px,9vw,42px);line-height:1.05;text-align:center;margin:6px 0 0;color:var(--blue)}
+h2 .ar{font-family:"Noto Naskh Arabic",serif;font-style:normal;font-size:.7em;color:var(--accent);margin-inline-start:10px}
+h3{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:32px;text-align:center;margin:34px 0 0;color:var(--blue)}
+.kicker{font-size:13px;letter-spacing:.04em;color:var(--soft);margin:0}
+.note{text-align:center;color:var(--soft);font-size:15px;margin:10px auto 0;max-width:30em}
+.badge{display:table;margin:12px auto 0;background:var(--blue);color:#fff;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;text-align:center}
+ul{list-style:none;margin:18px 0 0;padding:0}
+li{padding:14px 0;align-items:center;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
 li:last-child{border-bottom:0}
+.txt{flex:1}
 .row{display:flex;align-items:baseline;gap:8px}
-.name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:22px;line-height:1.2}
+.name{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:21px;line-height:1.2}
 .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
-.price{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:22px;white-space:nowrap;color:var(--blue)}
-.price.tbd{font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--soft);font-style:italic}
-.desc{color:var(--soft);font-size:15px;margin:3px 0 0}
+.price{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:21px;white-space:nowrap;color:var(--blue)}
+.desc{color:var(--soft);font-size:14.5px;margin:3px 0 0}
 .desc b{color:var(--ink);font-weight:600}
-.hours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}
-.hours div{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:16px;text-align:center}
+.ph{flex:none;width:min(108px,28vw);height:min(108px,28vw);border-radius:50%;background:var(--sky);border:2px dashed var(--line);display:grid;place-items:center;overflow:hidden}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.ph.big{width:min(260px,68vw);height:min(260px,68vw);margin:20px auto 0}
+.ph svg{width:46%;color:#9db0de}
+.hours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0 0}
+.hours div{background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:14px;text-align:center}
 .hours small{display:block;color:var(--soft);font-size:14px}
-.hours strong{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--blue)}
-.quote{background:var(--paper);text-align:center;padding:34px 20px;margin-top:30px}
-.quote p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;line-height:1.45;margin:0 auto;max-width:28em}
-.quote .bs{font-weight:700;font-size:24px;color:var(--blue);margin-top:14px}
-footer{text-align:center;padding:24px 20px 30px;font-size:14px;color:var(--soft)}
-footer p{margin:4px 0}
-.langs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;background:var(--paper);padding:12px 10px 0}
-.langs button{font:600 14px Inter,sans-serif;min-width:48px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--blue);cursor:pointer}
-.langs button[aria-pressed=true]{background:#1b2a6b;border-color:#1b2a6b;color:#fff}
-.langs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.badge{display:table;margin:14px auto 0;background:#1b2a6b;color:#fff;font-weight:600;font-size:14px;padding:8px 16px;border-radius:999px;text-align:center}
+.hours strong{font-family:"Cormorant Garamond",serif;font-size:25px;color:var(--blue)}
+.quote{text-align:center;margin-top:30px;padding:24px 10px;background:var(--paper);border-radius:8px}
+.quote p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;line-height:1.45;margin:0}
+.quote .bs{font-weight:700;font-size:23px;color:var(--blue);margin-top:12px}
+.foot{text-align:center;font-size:13.5px;color:var(--soft);margin-top:20px}
+.foot p{margin:3px 0}
+/* welcome */
+.welcome{min-height:100%;display:flex;flex-direction:column;text-align:center;background:linear-gradient(#fff 55%,var(--sky))}
+.welcome .in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:80px}
+.langs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:12px 10px 0}
+.langs button{font:600 14px Inter,sans-serif;min-width:46px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--blue);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stage{position:relative;width:min(240px,58vw);margin:6px auto 0;z-index:2}
+.art{width:100%;display:block;overflow:visible}
+.art *{transform-box:view-box}
+#mint{transform-origin:150px 132px}#arch{transform-origin:150px 250px}
+#pot{opacity:0}
+.write{display:block;overflow:visible}
+#title{width:min(330px,80vw);height:auto;margin-top:2px}
+#sub{width:min(360px,86vw);height:auto;margin-top:2px}
+.ink{fill:var(--blue)}
+#title .ink{font:700 84px "Cormorant Garamond",Georgia,serif}
+#sub .ink{font:600 25px "Cormorant Garamond",Georgia,serif}
+:lang(ar) #sub .ink{font-family:"Noto Naskh Arabic",serif;font-size:22px}
+.cover{display:none}.playing .cover{display:inline}
+.skip{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:60;font:600 14px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #fff;background:rgba(27,42,107,.92);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.skip[hidden]{display:none}
+.sub{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(21px,6vw,26px);line-height:1.2;color:var(--blue);margin:6px 0 0}
+:lang(ar) .sub{font-family:"Noto Naskh Arabic",serif}
+.wt{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:34px;color:var(--blue);margin:6px 0 0}
+.ws{color:var(--soft);font-size:16px;margin:4px 0 0;max-width:22em}
+.hint{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--blue);font-size:15px;background:none;border:1.5px solid var(--blue);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.hint span{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.rise{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.steam path{stroke-dasharray:60;animation:steam 3s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;stroke-dashoffset:60;transform:translateY(6px)}40%{opacity:.8}100%{opacity:0;stroke-dashoffset:0;transform:translateY(-14px)}}
+
+@keyframes sway{50%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1}.steam path,.leaf,.hint span{animation:none;opacity:.7}}
+/* controls */
+.nav{position:fixed;top:50%;z-index:50;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:2px solid #fff;background:rgba(27,42,107,.88);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:opacity .3s}
+.nav svg{width:22px}
+.nav[hidden]{display:grid;opacity:0;pointer-events:none}
+#prev{left:max(6px,calc(50% - 290px))}#next{right:max(6px,calc(50% - 290px))}
+.count{position:fixed;bottom:18px;left:0;right:0;z-index:50;display:flex;justify-content:center;gap:7px;pointer-events:none}
+.count i{width:8px;height:8px;border-radius:50%;background:#b9c4ea;transition:.3s}
+.count i.on{background:var(--blue);width:22px;border-radius:4px}
+:root[dir=rtl] .page{transform-origin:right center;border-radius:12px 3px 3px 12px}
+:root[dir=rtl] .page.gone{transform:rotateY(178deg)}
+:root[dir=rtl] .page.spine{background:linear-gradient(to left,#e9edf8 0,#fff 14px)}
+:root[dir=rtl] .page.turning{box-shadow:inset 70px 0 90px -30px rgba(10,20,60,.4),0 30px 60px rgba(0,0,0,.3)}
+:root[dir=rtl] #prev{left:auto;right:max(6px,calc(50% - 290px))}
+:root[dir=rtl] #next{right:auto;left:max(6px,calc(50% - 290px))}
+:root[dir=rtl] .nav svg{transform:scaleX(-1)}
+:root[dir=rtl] .hint span{animation-name:nudgeR}
+@keyframes nudgeR{50%{transform:translateX(-6px)}}
+:root[dir=rtl] .count{flex-direction:row-reverse}
 :lang(ar) body{font-family:"Noto Naskh Arabic",Inter,serif}
-:lang(ar) .name,:lang(ar) h2,:lang(ar) .tag,:lang(ar) .quote p,:lang(ar) .hours strong{font-family:"Noto Naskh Arabic",serif;font-style:normal}
-:lang(ar) .name{font-size:20px}:lang(ar) .desc{font-size:16px;line-height:1.8}
+:lang(ar) .name,:lang(ar) h2,:lang(ar) h3,:lang(ar) .wt,:lang(ar) .quote p,:lang(ar) .hours strong{font-family:"Noto Naskh Arabic",serif;font-style:normal}
+:lang(ar) .name{font-size:19px}:lang(ar) .desc{font-size:15.5px;line-height:1.8}
 :lang(ar) .price,:lang(ar) h1{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
 <body>
-<div class="frieze" aria-hidden="true"></div>
-<div class="langs" id="langs" role="group" aria-label="Langue / Language"></div>
-<header>
-  <p class="kicker" data-t="kicker"></p>
-  <h1>Carthage</h1>
-  <div class="orn" aria-hidden="true"><span></span></div>
-  <p class="tag" data-t="tag"></p>
-</header>
-<nav id="nav"></nav>
-<main id="menu"></main>
-<div class="quote">
-  <p data-t="quote"></p>
-  <p class="bs" data-t="bs"></p>
-</div>
-<footer>
-  <p data-t="foot"></p>
-  <p>5 rue Saint-François · Vieux-Nice · 06300 Nice</p>
-</footer>
-<div class="frieze" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="feather" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/></linearGradient><linearGradient id="featherR" x1="1" x2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff"/></linearGradient></defs></svg>
+<div class="book" id="book"></div>
+<button class="skip" id="skip" type="button" hidden></button>
+<button class="nav" id="prev" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="nav" id="next" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<div class="count" id="count" aria-hidden="true"></div>
 <script>
 {
-// Order of every array: fr, en, it, es, de, ar
 const L=["fr","en","it","es","de","ar"];
 const LBL=["FR","EN","IT","ES","DE","عربي"];
 const UI={
@@ -139,7 +170,7 @@ const sections=[
   [["Fricassée","Fricassée","Fricassée","Fricassée","Fricassée","فريكاسي"],"2,50 €",["Petit pain frit, pomme de terre, œuf, persil et thon.","Small fried bread roll, potato, egg, parsley and tuna.","Panino fritto, patata, uovo, prezzemolo e tonno.","Panecillo frito, patata, huevo, perejil y atún.","Frittiertes Brötchen, Kartoffel, Ei, Petersilie und Thunfisch.","خبزة صغيرة مقلية، بطاطا، بيض، معدنوس وتن."]]]},
  {id:"the",title:["Salon de thé","Tea room","Sala da tè","Salón de té","Teesalon","قاعة الشاي"],items:[
   [["Citronnade maison","Homemade lemonade","Limonata fatta in casa","Limonada casera","Hausgemachte Limonade","عصير ليمون منزلي (سيترونات)"],"2,50 €"],
-  [["Boissons fraîches","Soft drinks","Bibite fresche","Refrescos","Kaltgetränke","مشروبات باردة"],"2,50 €",["Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, jus d'orange, jus de pomme.","Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, orange juice, apple juice.","Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, succo d'arancia, succo di mela.","Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, zumo de naranja, zumo de manzana.","Coca-Cola, Coca-Cola light, Fanta, Liptonic, Orangina, 7Up, Oasis, Vittel, Evian, Perrier, Badoit, Orangensaft, Apfelsaft.","كوكا كولا، كوكا كولا لايت، فانتا، ليبتونيك، أورانجينا، سفن أب، أوازيس، فيتيل، إيفيان، بيرييه، بادوا، عصير برتقال، عصير تفاح."]],
+  [["Boissons fraîches","Soft drinks","Bibite fresche","Refrescos","Kaltgetränke","مشروبات باردة"],"2,50 €",["Coca-Cola, Coca-Cola Zero, Fanta, Orangina, Sprite, Oasis, Lipton Ice Tea, Cristaline, San Pellegrino, jus d'orange, jus de pomme.","Coca-Cola, Coca-Cola Zero, Fanta, Orangina, Sprite, Oasis, Lipton Ice Tea, Cristaline, San Pellegrino, orange juice, apple juice.","Coca-Cola, Coca-Cola Zero, Fanta, Orangina, Sprite, Oasis, Lipton Ice Tea, Cristaline, San Pellegrino, succo d'arancia, succo di mela.","Coca-Cola, Coca-Cola Zero, Fanta, Orangina, Sprite, Oasis, Lipton Ice Tea, Cristaline, San Pellegrino, zumo de naranja, zumo de manzana.","Coca-Cola, Coca-Cola Zero, Fanta, Orangina, Sprite, Oasis, Lipton Ice Tea, Cristaline, San Pellegrino, Orangensaft, Apfelsaft.","كوكا كولا، كوكا كولا زيرو، فانتا، أورانجينا، سبرايت، أوازيس، ليبتون آيس تي، كريستالين، سان بيليغرينو، عصير برتقال، عصير تفاح."]],
   [["Sirops à l'eau","Syrup with water","Sciroppo con acqua","Sirope con agua","Sirup mit Wasser","شراب بالماء"],"2 €",["Menthe, grenadine, orgeat.","Mint, grenadine, orgeat (almond).","Menta, granatina, orzata.","Menta, granadina, horchata de almendra.","Minze, Grenadine, Mandelsirup.","نعناع، رمان، لوز."]],
   [["Thé à la menthe","Mint tea","Tè alla menta","Té a la menta","Pfefferminztee","تاي بالنعناع"],"2 €",["Supplément pignons : + 1 €","Pine nut topping: + €1","Supplemento pinoli: + 1 €","Suplemento de piñones: + 1 €","Mit Pinienkernen: + 1 €","إضافة البوفريوة (الصنوبر): ‎+1 €"]],
   [["Café","Coffee","Caffè","Café","Kaffee","قهوة"],"2 €"],
@@ -152,38 +183,166 @@ const sections=[
          [["L'après-midi","Afternoon","Pomeriggio","Tarde","Nachmittags","بعد الظهر"],["16 h – 19 h","4 – 7 pm","16:00 – 19:00","16:00 – 19:00","16 – 19 Uhr","16:00 – 19:00"]]]}
 ];
 
+Object.assign(UI,{
+ skip:["Passer l'intro","Skip intro","Salta l'intro","Saltar la intro","Intro überspringen","تخطّي المقدمة"],
+ since:["Maison fondée en 1968","Established 1968","Dal 1968","Desde 1968","Seit 1968","منذ 1968"],
+ sub:["Salon de thé & pâtisserie tunisienne","Tea room & Tunisian pastry shop","Sala da tè e pasticceria tunisina","Salón de té y pastelería tunecina","Teesalon & tunesische Konditorei","قاعة شاي وحلويات تونسية"],
+ wt:["Bienvenue","Welcome","Benvenuti","Bienvenidos","Willkommen","مرحبا بكم"],
+ ws:["Feuilletez notre carte et laissez-vous guider.","Leaf through our menu and let us guide you.","Sfogliate il nostro menù e lasciatevi guidare.","Hojee nuestra carta y déjese guiar.","Blättern Sie durch unsere Karte und lassen Sie sich verführen.","تصفّحوا قائمتنا ودعونا نرشدكم."],
+ hint:["Ouvrir la carte","Open the menu","Apri il menù","Abrir la carta","Karte öffnen","افتحوا القائمة"],
+ prev:["Page précédente","Previous page","Pagina precedente","Página anterior","Vorherige Seite","الصفحة السابقة"],
+ next:["Page suivante","Next page","Pagina successiva","Página siguiente","Nächste Seite","الصفحة التالية"],
+ photo:["Photo à venir","Photo coming soon","Foto in arrivo","Foto próximamente","Foto folgt","الصورة قريبًا"]
+});
+// Photos per dish, keyed by French name, e.g. "Couscous agneau":"photos/couscous-agneau.jpg"
+const PHOTOS={};
+// Videos shown in a round frame (muted, looping), e.g. "Pâtisseries":"videos/vitrine.mp4"
+const VIDEOS={};
+const S=Object.fromEntries(sections.map(s=>[s.id,s]));
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let li=0;
 const t=a=>esc(Array.isArray(a)?a[li]:a);
+const PLATE='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/></svg>';
+const ph=(key,cls='')=>{const v=VIDEOS[key],src=PHOTOS[key];return `<div class="ph ${cls}"${v||src?'':` title="${t(UI.photo)}"`}>${v?`<video src="${esc(v)}" ${src?`poster="${esc(src)}" `:''}autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>`:src?`<img src="${esc(src)}" alt="" loading="lazy">`:PLATE}</div>`};
 const desc=d=>!d?'':d.combo?`<p class="desc">${d.combo.map(([l,x])=>`<b>${t(l)}</b> : ${t(x)}`).join('<br>')}</p>`:`<p class="desc">${t(d)}</p>`;
-const item=([n,p,d])=>`<li><div class="row"><span class="name">${t(n)}</span><span class="dots"></span><span class="price">${p}</span></div>${desc(d)}</li>`;
-
-const nav=document.getElementById('nav'),menu=document.getElementById('menu'),langs=document.getElementById('langs');
-let spy;
-function render(){
+const item=photo=>([n,p,d])=>`<li>${photo?ph(n[0]):''}<div class="txt"><div class="row"><span class="name">${t(n)}</span><span class="dots"></span><span class="price">${p}</span></div>${desc(d)}</div></li>`;
+const head=s=>`<h2>${t(s.title)}${s.ar&&L[li]!=='ar'?`<span class="ar" lang="ar">${s.ar}</span>`:''}</h2><div class="orn" aria-hidden="true"><span></span></div>${s.badge?`<p class="badge">${t(s.badge)}</p>`:''}${s.note?`<p class="note">${t(s.note)}</p>`:''}`;
+const list=(s,photo)=>`<ul>${s.items.map(item(photo)).join('')}</ul>`;
+const ART=`<svg class="art" viewBox="0 0 300 260" aria-hidden="true">
+    <defs><clipPath id="cup"><path d="M121 140h58l-6.5 96h-45z"/></clipPath></defs>
+    <g id="arch">
+     <path d="M60 250V120a90 90 0 0 1 180 0v130z" fill="#e3ebfa" stroke="#1b2a6b" stroke-width="3"/>
+     <path d="M80 250V124a70 70 0 0 1 140 0v126" fill="none" stroke="#2f5fd0" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+     <g fill="#1b2a6b"><circle cx="150" cy="58" r="4"/><circle cx="110" cy="74" r="3"/><circle cx="190" cy="74" r="3"/></g>
+     <path d="M92 250h116" stroke="#1b2a6b" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g class="steam" fill="none" stroke="#9db0de" stroke-width="3" stroke-linecap="round"><path d="M132 118c-8-12 8-18 0-32"/><path d="M150 112c-8-12 8-18 0-32"/><path d="M168 118c-8-12 8-18 0-32"/></g>
+    <path id="stream" d="M158 95Q154 150 150 234" fill="none" stroke="#4f9a63" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="150" stroke-dashoffset="150"/>
+    <g id="glass">
+     <path d="M118 128h64l-8 110h-48z" fill="#ffffff" fill-opacity=".7"/>
+     <g clip-path="url(#cup)"><g id="tea"><rect x="110" y="128" width="80" height="114" fill="#cfe5d3" fill-opacity=".55"/><rect x="110" y="176" width="80" height="66" fill="#3c8a52" fill-opacity=".45"/></g></g>
+     <path d="M118 128h64l-8 110h-48z" fill="none" stroke="#1b2a6b" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M121 150h58" stroke="#c9a23c" stroke-width="5"/><path d="M123 162h54" stroke="#c9a23c" stroke-width="2"/>
+    </g>
+    <g class="leaf" id="mint"><path d="M150 132c-14-10-26-6-30 4 12 4 22 3 30-4z" fill="#3c8a52"/><path d="M150 132c6-16 20-20 28-14-6 10-16 15-28 14z" fill="#4fa266"/><path d="M150 132v-40" stroke="#2f6b3e" stroke-width="2.5"/><path d="M150 104c-10-6-20-2-22 6 9 2 16 0 22-6z" fill="#4fa266"/><path d="M150 96c7-9 17-10 21-4-5 6-13 8-21 4z" fill="#3c8a52"/></g>
+    <g id="pot">
+     <g id="potTilt">
+      <path d="M-30 6C-50 4-58-10-70-30" fill="none" stroke="#1b2a6b" stroke-width="9" stroke-linecap="round"/>
+      <path d="M-30 6C-50 4-58-10-70-30" fill="none" stroke="#dfe5f0" stroke-width="4" stroke-linecap="round"/>
+      <path d="M30-14C60-22 60 24 30 18" fill="none" stroke="#1b2a6b" stroke-width="6" stroke-linecap="round"/>
+      <rect x="-18" y="26" width="36" height="9" rx="2" fill="#dfe5f0" stroke="#1b2a6b" stroke-width="3"/>
+      <ellipse cx="0" cy="0" rx="34" ry="30" fill="#dfe5f0" stroke="#1b2a6b" stroke-width="3"/>
+      <path d="M-31-4q31 10 62 0" fill="none" stroke="#2f5fd0" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+      <path d="M-20-26Q0-52 20-26z" fill="#dfe5f0" stroke="#1b2a6b" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="0" cy="-48" r="4.5" fill="#1b2a6b"/>
+      <path d="M60-12L128-26 134 16 62 14z" fill="#1b2a6b"/>
+      <path d="M60-12l4 26" stroke="#fff" stroke-width="4"/>
+      <ellipse cx="49" cy="1" rx="13" ry="14" fill="#d9a77c" stroke="#1b2a6b" stroke-width="2.5"/>
+      <path d="M40-6h12M39 1h13M40 8h12" stroke="#1b2a6b" stroke-width="1.6" stroke-linecap="round"/>
+     </g>
+    </g>
+   </svg>`;
+const pages=[
+ ()=>`<div class="welcome"><div class="frieze"></div><div class="langs" role="group" aria-label="Langue / Language">${L.map((c,i)=>`<button type="button" data-l="${i}" aria-pressed="${i===li}">${LBL[i]}</button>`).join('')}</div>
+  <div class="in"><p class="kicker rise" style="animation-delay:.1s">${t(UI.since)}</p><svg class="write rise" style="animation-delay:.25s" id="title" viewBox="0 0 400 100" role="img" aria-label="Carthage"><text class="ink" x="200" y="78" text-anchor="middle">Carthage</text><rect class="cover" x="-40" y="0" width="480" height="100" fill="url(#${L[li]==='ar'?'featherR':'feather'})"/></svg>
+  <svg class="write rise" style="animation-delay:.35s" id="sub" viewBox="0 0 400 40" role="img" aria-label="${t(UI.sub)}"><text class="ink" x="200" y="28" text-anchor="middle">${t(UI.sub)}</text><rect class="cover" x="-40" y="0" width="480" height="40" fill="url(#${L[li]==='ar'?'featherR':'feather'})"/></svg><div class="orn rise" style="animation-delay:.4s" aria-hidden="true"><span></span></div>
+  <div class="stage rise" style="animation-delay:.55s">${ART}</div>
+  <p class="wt rise" style="animation-delay:.8s">${t(UI.wt)}</p><p class="ws rise" style="animation-delay:.95s">${t(UI.ws)}</p>
+  <button class="hint rise" style="animation-delay:1.2s" type="button" data-go="1">${t(UI.hint)} <span aria-hidden="true">${L[li]==='ar'?'←':'→'}</span></button></div></div>`,
+ ()=>`<div class="frieze"></div><div class="in">${head(S.salades)}${list(S.salades,true)}</div>`,
+ ()=>`<div class="frieze"></div><div class="in">${head(S.assiettes)}${list(S.assiettes,true)}</div>`,
+ ()=>`<div class="frieze"></div><div class="in">${head(S.couscous)}${list(S.couscous,true)}</div>`,
+ ()=>`<div class="frieze"></div><div class="in">${head(S.the)}${list(S.the,false)}<h3>${t(S.patisseries.title)}</h3><div class="orn" aria-hidden="true"><span></span></div>${ph('Pâtisseries','big')}<p class="note">${t(S.patisseries.note)}</p></div>`,
+ ()=>`<div class="frieze"></div><div class="in">${head(S.beignets)}${ph('Beignets','big')}<div class="hours">${S.beignets.hours.map(([a,b])=>`<div><small>${t(a)}</small><strong>${t(b)}</strong></div>`).join('')}</div>
+  <div class="quote"><p>${t(UI.quote)}</p><p class="bs">${t(UI.bs)}</p></div><div class="foot"><p>${t(UI.foot)}</p><p>5 rue Saint-François · Vieux-Nice · 06300 Nice</p></div></div>`
+];
+const book=document.getElementById('book'),prev=document.getElementById('prev'),next=document.getElementById('next'),count=document.getElementById('count');
+const els=pages.map((_,i)=>{const a=document.createElement('article');a.className='page'+(i?' spine':'');a.style.zIndex=pages.length-i;book.appendChild(a);return a});
+count.innerHTML=pages.map(()=>'<i></i>').join('');
+let cur=0;
+function fill(){
  document.documentElement.lang=L[li];document.documentElement.dir=L[li]==='ar'?'rtl':'ltr';
- langs.innerHTML=L.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===li}">${LBL[i]}</button>`).join('');
- for(const el of document.querySelectorAll('[data-t]'))el.textContent=UI[el.dataset.t][li];
- nav.setAttribute('aria-label',UI.nav[li]);
- nav.innerHTML=sections.map(s=>`<a href="#${s.id}">${t(s.title)}</a>`).join('');
- menu.innerHTML=sections.map(s=>`<section id="${s.id}">
-  <h2>${t(s.title)}${s.ar&&L[li]!=='ar'?`<span class="ar" lang="ar">${s.ar}</span>`:''}</h2>
-  <div class="orn" aria-hidden="true"><span></span></div>
-  ${s.badge?`<p class="badge">${t(s.badge)}</p>`:''}
-  ${s.note?`<p class="note">${t(s.note)}</p>`:''}
-  ${s.items?`<ul>${s.items.map(item).join('')}</ul>`:''}
-  ${s.hours?`<div class="hours">${s.hours.map(([a,b])=>`<div><small>${t(a)}</small><strong>${t(b)}</strong></div>`).join('')}</div>`:''}
- </section>`).join('');
- const links=[...nav.querySelectorAll('a')];
- spy&&spy.disconnect();
- spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id));const on=links.find(a=>a.hash==='#'+e.target.id);if(on)nav.scrollTo({left:on.offsetLeft-nav.clientWidth/2+on.clientWidth/2})}},{rootMargin:'-40% 0px -55% 0px'});
- menu.querySelectorAll('section').forEach(s=>spy.observe(s));
+ els.forEach((a,i)=>{a.innerHTML=pages[i]();a.querySelectorAll('video').forEach(v=>{v.muted=true;v.play().catch(()=>{})});a.setAttribute('aria-hidden',i!==cur)});
+ prev.setAttribute('aria-label',UI.prev[li]);next.setAttribute('aria-label',UI.next[li]);
 }
-let saved=null;try{saved=localStorage.getItem('carthage-lang')}catch(e){}
-const pick=saved||(navigator.language||'fr').slice(0,2).toLowerCase();
-li=Math.max(0,L.indexOf(pick));
-langs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;li=+b.dataset.i;try{localStorage.setItem('carthage-lang',L[li])}catch(e){}render()});
-render();
+function show(){
+ els.forEach((a,i)=>{a.classList.toggle('gone',i<cur);a.setAttribute('aria-hidden',i!==cur);a.inert=i!==cur});
+ prev.hidden=cur===0;next.hidden=cur===pages.length-1;
+ [...count.children].forEach((d,i)=>d.classList.toggle('on',i===cur));
+}
+function go(n){
+ n=Math.max(0,Math.min(pages.length-1,n));if(n===cur)return;
+ const mover=n>cur?els[cur]:els[n];
+ mover.classList.add('turning');setTimeout(()=>mover.classList.remove('turning'),900);
+ if(n<cur)els[n].scrollTop=0;
+ cur=n;show();
+}
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur+1));
+book.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){li=+b.dataset.l;try{localStorage.setItem('carthage-lang',L[li])}catch(_){}fill();show();return}
+ if(e.target.closest('[data-go]'))go(1)});
+const rtl=()=>L[li]==='ar';
+document.addEventListener('keydown',e=>{const f=rtl()?'ArrowLeft':'ArrowRight',b=rtl()?'ArrowRight':'ArrowLeft';if(e.key===f)go(cur+1);if(e.key===b)go(cur-1)});
+let sx=0,sy=0;
+book.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+((rtl()?dx>0:dx<0)?1:-1))},{passive:true});
+let saved=null;try{saved=localStorage.getItem('carthage-lang')}catch(_){}
+li=Math.max(0,L.indexOf(saved||(navigator.language||'fr').slice(0,2).toLowerCase()));
+fill();show();
+const skipB=document.getElementById('skip');
+const anims=[];
+const A=(el,kf,o)=>{const a=el.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.4,0,.2,1)'},o));anims.push(a);return a};
+function intro(){
+ const pg=els[0],$=q=>pg.querySelector(q);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!pg.animate)return;
+ pg.classList.add('playing');pg.querySelector('.langs').inert=true;skipB.textContent=UI.skip[li];let seen=null;try{seen=localStorage.getItem('carthage-intro-seen')}catch(_){}skipB.hidden=!seen;
+ const rtlw=L[li]==='ar';
+ const write=(svg,delay,dur)=>{A(svg.querySelector('.ink'),[{filter:'blur(1.4px)',opacity:.75},{filter:'blur(0)',opacity:1}],{delay,duration:dur*1.1,easing:'ease-out'});
+  A(svg.querySelector('.cover'),[{transform:'translateX(0)'},{transform:`translateX(${rtlw?-480:480}px)`}],{delay,duration:dur*.8,easing:'cubic-bezier(.5,0,.6,1)'})};
+ const stage=$('.stage');
+ const fades=[...pg.querySelectorAll('.langs,.kicker,.orn,.wt,.ws,.hint')];
+ const hide=[{opacity:0},{opacity:0}];
+ fades.forEach(f=>A(f,hide,{duration:1}));
+ [next,count].forEach(f=>A(f,hide,{duration:1}));
+ A($('.frieze'),hide,{duration:1});
+ const full={inset:'0px',maxWidth:'100%',borderRadius:'0px',boxShadow:'0 0 0 rgba(0,0,0,0)'};
+ A(pg,[full,full],{duration:1});
+ [$('#title'),$('#sub'),stage].forEach(e=>A(e,[{opacity:1},{opacity:1}],{duration:1}));
+ write($('#title'),200,2000);write($('#sub'),2000,1500);
+ const r=stage.getBoundingClientRect(),P={left:0,top:0,width:innerWidth,height:innerHeight};
+ const sc=Math.min(1.35,(Math.min(P.width,520)*.95)/r.width);
+ const big=`translate(${P.width/2-(r.left+r.width/2)}px,${P.height*.56-(r.top+r.height/2)}px) scale(${sc})`;
+ A(stage,[{transform:big},{transform:big}],{duration:1});
+ A($('#arch'),hide,{duration:1});A($('.steam'),hide,{duration:1});
+ A($('#glass'),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{delay:3500,duration:600});
+ A($('#mint'),[{opacity:0,transform:'scale(.2)'},{opacity:0,transform:'scale(.2)'}],{duration:1});
+ A($('#tea'),[{transform:'translateY(98px)'},{transform:'translateY(98px)'}],{duration:1});
+ const pot=$('#pot'),tilt=$('#potTilt'),st=$('#stream');
+ A(pot,[{transform:'translate(420px,-140px)',opacity:0},{transform:'translate(330px,0px)',opacity:1,offset:.3},{transform:'translate(232px,79px)',opacity:1}],{delay:4000,duration:900,easing:'cubic-bezier(.2,.8,.3,1)'});
+ A(tilt,[{transform:'rotate(0)'},{transform:'rotate(-35deg)'}],{delay:4900,duration:500});
+ A(st,[{strokeDashoffset:150},{strokeDashoffset:0}],{delay:5300,duration:350,easing:'ease-in'});
+ A($('#tea'),[{transform:'translateY(98px)'},{transform:'translateY(0)'}],{delay:5500,duration:2100,easing:'cubic-bezier(.3,.1,.5,1)',fill:'forwards'});
+ A(st,[{strokeDashoffset:0},{strokeDashoffset:-150}],{delay:7550,duration:350,fill:'forwards'});
+ A(tilt,[{transform:'rotate(-35deg)'},{transform:'rotate(0)'}],{delay:7650,duration:450,fill:'forwards'});
+ A(pot,[{transform:'translate(232px,79px)',opacity:1},{transform:'translate(420px,-160px)',opacity:0}],{delay:8100,duration:700,easing:'cubic-bezier(.5,0,.8,.4)',fill:'forwards'});
+ A($('#mint'),[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.08)',offset:.7},{opacity:1,transform:'scale(1)'}],{delay:8300,duration:600,fill:'forwards'});
+ A(pg,[full,{inset:'10px',maxWidth:'520px',borderRadius:'3px 12px 12px 3px',boxShadow:'0 14px 40px rgba(0,0,0,.45)'}],{delay:9000,duration:1200,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
+ A($('.frieze'),[{opacity:0,transform:'translateY(-100%)'},{opacity:1,transform:'none'}],{delay:9400,duration:700,fill:'forwards'});
+ A(stage,[{transform:big},{transform:'none'}],{delay:9000,duration:1100,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
+ A($('#arch'),[{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'none'}],{delay:9700,duration:700,fill:'forwards'});
+ [$('#title'),$('#sub'),$('#glass')].forEach((e,i)=>A(e,[{filter:'none'},{filter:'blur(.8px) brightness(.85)',offset:.35},{filter:'none'}],{delay:10000+i*120,duration:900,fill:'forwards'}));
+ A($('.steam'),[{opacity:0},{opacity:1}],{delay:10300,duration:600,fill:'forwards'});
+ fades.forEach((f,i)=>A(f,[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{delay:10600+i*150,duration:600,fill:'forwards'}));
+ [next,count].forEach(f=>A(f,[{opacity:0},{opacity:1}],{delay:11200,duration:600,fill:'forwards'}));
+ anims[anims.length-1].finished.then(end).catch(()=>{});
+}
+function end(){
+ anims.forEach(a=>{try{a.cancel()}catch(_){}});anims.length=0;
+ els[0].classList.remove('playing');skipB.hidden=true;try{localStorage.setItem('carthage-intro-seen','1')}catch(_){}
+ const keep=els[0].scrollTop;fill();show();els[0].querySelectorAll('.rise').forEach(e=>e.classList.remove('rise'));els[0].scrollTop=keep;
+}
+skipB.addEventListener('click',end);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(intro));
 }
 </script>
 </body>
